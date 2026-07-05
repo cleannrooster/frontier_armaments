@@ -11,6 +11,7 @@ import com.cleannrooster.frontierarmaments.client.model.WhisperingIceModel;
 import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -18,6 +19,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -48,10 +51,11 @@ public final class FrontierItems {
     // ---------------------------------------------------------------- Weapons / tools (GeoItem)
     // The model resolves the per-tier texture from the item's registry id, so the tier is encoded
     // in the id (e.g. "netherite_pistol" -> netherite texture).
-    public static final RegistrySupplier<FrontierGeoItem> FORGEMACE = item("forgemace", ForgemaceModel::new);
-    public static final RegistrySupplier<FrontierGeoItem> IRON_FORGEMACE = item("iron_forgemace", ForgemaceModel::new);
-    public static final RegistrySupplier<FrontierGeoItem> DIAMOND_FORGEMACE = item("diamond_forgemace", ForgemaceModel::new);
-    public static final RegistrySupplier<FrontierGeoItem> NETHERITE_FORGEMACE = item("netherite_forgemace", ForgemaceModel::new);
+    // Forge hammers: sword attack stats + pickaxe mining at the tier's material (see forgeHammer()).
+    public static final RegistrySupplier<FrontierGeoItem> FORGEMACE = forgeHammer("forgemace", ToolMaterial.GOLD, false);
+    public static final RegistrySupplier<FrontierGeoItem> IRON_FORGEMACE = forgeHammer("iron_forgemace", ToolMaterial.IRON, false);
+    public static final RegistrySupplier<FrontierGeoItem> DIAMOND_FORGEMACE = forgeHammer("diamond_forgemace", ToolMaterial.DIAMOND, false);
+    public static final RegistrySupplier<FrontierGeoItem> NETHERITE_FORGEMACE = forgeHammer("netherite_forgemace", ToolMaterial.NETHERITE, true);
     //public static final RegistrySupplier<FrontierGeoItem> RUBY_FORGEMACE = item("ruby_forgemace", ForgemaceModel::new);
 
     public static final RegistrySupplier<Pistol> PISTOL = itemPistol("pistol", 0);
@@ -89,14 +93,14 @@ public final class FrontierItems {
         armorSet("juggernaut", FrontierArmorSet.JUGGERNAUT, FrontierArmorTier.JUGGERNAUT);
         armorSet("thief", FrontierArmorSet.THIEF, FrontierArmorTier.THIEF);
     armorSet("sanguine", FrontierArmorSet.SANGUINE, FrontierArmorTier.SANGUINE);
+    armorSet("kintsugi", FrontierArmorSet.KINTSUGI, FrontierArmorTier.KINTSUGI);
 
 /*    armorSet("sanguine_fire", FrontierArmorSet.SANGUINE_FIRE, FrontierArmorTier.SANGUINE);
         armorSet("sanguine_frost", FrontierArmorSet.SANGUINE_FROST, FrontierArmorTier.SANGUINE);
         armorSet("sanguine_arcane", FrontierArmorSet.SANGUINE_ARCANE, FrontierArmorTier.SANGUINE);*/
      /*   armorSet("abberrath", FrontierArmorSet.ABBERRATH, ArmorMaterials.DIAMOND);
         armorSet("despot", FrontierArmorSet.DESPOT, ArmorMaterials.NETHERITE);
-        armorSet("foxshade", FrontierArmorSet.FOXSHADE, ArmorMaterials.DIAMOND);
-        armorSet("kintsugi", FrontierArmorSet.KINTSUGI, ArmorMaterials.DIAMOND);*/
+        armorSet("foxshade", FrontierArmorSet.FOXSHADE, ArmorMaterials.DIAMOND);*/
     }
 
     // ---------------------------------------------------------------- Creative tab
@@ -120,6 +124,31 @@ public final class FrontierItems {
     }
 
     // ---------------------------------------------------------------- helpers
+    /// Forge hammer: statwise identical to a sword of the given material (attack damage bonus +3.0,
+    /// attack speed -2.4) but mines like a pickaxe of that tier. Built with the pickaxe helper — which
+    /// supplies the pickaxe TOOL component plus the sword-identical attack attributes (both helpers use
+    /// the same `attackDamageBonus + f` / `speed = g` formula), along with durability, repairability
+    /// and enchantability from the material. The WEAPON component is overridden to 1 durability per
+    /// attack to match a sword exactly (the pickaxe helper would otherwise cost 2). The hammer is never
+    /// added to `#minecraft:enchantable/sharp_weapon`, so it cannot roll Sharpness; the enchantable tag
+    /// data files instead list it under the pickaxe-style mining/durability categories.
+    private static RegistrySupplier<FrontierGeoItem> forgeHammer(String name, ToolMaterial material, boolean fireResistant) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
+        RegistrySupplier<FrontierGeoItem> supplier = ITEMS.register(name, () -> {
+            Item.Properties properties = new Item.Properties()
+                    .setId(key)
+                    .pickaxe(material, 3.0F, -2.4F)
+                    .component(DataComponents.WEAPON, new Weapon(1));
+            if (fireResistant) {
+                properties.fireResistant();
+            }
+            return new FrontierGeoItem(properties, ForgemaceModel::new);
+        });
+        TAB_ENTRIES.add(supplier);
+
+        return supplier;
+    }
+
     private static RegistrySupplier<FrontierGeoItem> item(String name, Supplier<FrontierItemGeoModel> model) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
         RegistrySupplier<FrontierGeoItem> supplier =
