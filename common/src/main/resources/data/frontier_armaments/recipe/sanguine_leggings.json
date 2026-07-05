@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LWL",
+    "P O",
+    "R R"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "minecraft:red_wool",
+    "P": "minecraft:purple_dye",
+    "O": "minecraft:orange_dye",
+    "R": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "frontier_armaments:sanguine_leggings",
+    "count": 1
+  }
+}

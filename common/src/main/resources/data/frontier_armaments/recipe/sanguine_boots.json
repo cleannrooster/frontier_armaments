@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "G G",
+    "L L",
+    "R R"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "L": "minecraft:leather",
+    "R": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "frontier_armaments:sanguine_boots",
+    "count": 1
+  }
+}

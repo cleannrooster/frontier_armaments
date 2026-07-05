@@ -24,9 +24,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class LivingEntityAttributesMixin {
 
     @Inject(method = "createLivingAttributes", at = @At("RETURN"))
-    private static void frontierArmaments$addAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-            cir.getReturnValue()
-                    .add(FrontierFabricAttributes.RELOAD_SPEED,0)
-                    .add(FrontierFabricAttributes.ITEM_USE_MOVEMENT,0);
+    private static void frontierArmaments$addAttributes(
+            CallbackInfoReturnable<AttributeSupplier.Builder> cir
+    ) {
+        cir.getReturnValue()
+                .add(FrontierFabricAttributes.RELOAD_SPEED, 0.0)
+                .add(FrontierFabricAttributes.ITEM_USE_MOVEMENT, 0.0)
+                .add(FrontierFabricAttributes.HEALING_RECEIVED, 0.0);
     }
 }

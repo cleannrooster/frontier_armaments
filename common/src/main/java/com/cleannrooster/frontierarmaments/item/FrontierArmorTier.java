@@ -15,18 +15,19 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 /// design target; knockback / movement / custom-attribute bonuses are given as full-set values and
 /// split evenly across the four pieces.
 public enum FrontierArmorTier {
-    //         armor            toughness        kb    ench dura repair               move   reload itemUse
-    PEASANT(new int[]{2, 5, 4, 3}, new int[]{0, 0, 0, 0}, 0.00, 14, 15, Items.IRON_INGOT, 0.00, 0.00, 0.00),
-    BATTLEMAGE(new int[]{3, 7, 5, 3}, new int[]{1, 2, 2, 1}, 0.00, 22, 28, Items.DIAMOND, 0.00, 0.00, 0.00),
-    BATTLEMAGE_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{2, 3, 3, 2}, 0.20, 22, 37, Items.NETHERITE_INGOT, 0.00, 0.00, 0.00),
-    TEMPLAR(new int[]{3, 8, 6, 3}, new int[]{2, 3, 3, 2}, 0.10, 10, 33, Items.DIAMOND, 0.00, 0.00, 0.00),
-    TEMPLAR_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{3, 4, 4, 3}, 0.40, 10, 37, Items.NETHERITE_INGOT, 0.00, 0.00, 0.00),
-    PRIMALIST(new int[]{3, 7, 5, 3}, new int[]{1, 2, 2, 1}, 0.00, 14, 33, Items.DIAMOND, 0.10, 0.00, 0.00),
-    PRIMALIST_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{2, 3, 3, 2}, 0.20, 14, 37, Items.NETHERITE_INGOT, 0.10, 0.00, 0.00),
-    ARTILLERIST(new int[]{3, 7, 5, 3}, new int[]{2, 2, 2, 2}, 0.10, 10, 35, Items.DIAMOND, 0.00, 0.15, 0.00),
-    ARTILLERIST_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{3, 3, 3, 3}, 0.40, 10, 37, Items.NETHERITE_INGOT, 0.00, 0.15, 0.00),
-    THIEF(new int[]{2, 6, 5, 3}, new int[]{1, 1, 1, 1}, 0.00, 18, 22, Items.LEATHER, 0.00, 0.00, 0.50),
-    JUGGERNAUT(new int[]{4, 8, 7, 3}, new int[]{4, 4, 4, 4}, 0.60, 6, 42, Items.IRON_INGOT, -0.12, 0.00, 0.00);
+    //         armor            toughness        kb    ench dura repair               move   reload itemUse heal
+    PEASANT(new int[]{2, 5, 4, 3}, new int[]{0, 0, 0, 0}, 0.00, 14, 15, Items.IRON_INGOT, 0.00, 0.00, 0.00, 0.00),
+    BATTLEMAGE(new int[]{3, 7, 5, 3}, new int[]{1, 2, 2, 1}, 0.00, 22, 28, Items.DIAMOND, 0.00, 0.00, 0.00, 0.00),
+    BATTLEMAGE_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{2, 3, 3, 2}, 0.20, 22, 37, Items.NETHERITE_INGOT, 0.00, 0.00, 0.00, 0.00),
+    TEMPLAR(new int[]{3, 8, 6, 3}, new int[]{1, 2, 2, 1}, 0.10, 10, 33, Items.DIAMOND, 0.00, 0.00, 0.00, 0.00),
+    TEMPLAR_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{2, 3, 3, 2}, 0.40, 10, 37, Items.NETHERITE_INGOT, 0.00, 0.00, 0.00, 0.00),
+    PRIMALIST(new int[]{3, 7, 5, 3}, new int[]{1, 2, 2, 1}, 0.00, 14, 33, Items.DIAMOND, 0.10, 0.00, 0.00, 0.00),
+    PRIMALIST_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{2, 3, 3, 2}, 0.20, 14, 37, Items.NETHERITE_INGOT, 0.10, 0.00, 0.00, 0.00),
+    ARTILLERIST(new int[]{3, 7, 5, 3}, new int[]{2, 2, 2, 2}, 0.10, 10, 35, Items.DIAMOND, 0.00, 0.15, 0.00, 0.00),
+    ARTILLERIST_NETHERITE(new int[]{3, 8, 6, 3}, new int[]{3, 3, 3, 3}, 0.40, 10, 37, Items.NETHERITE_INGOT, 0.00, 0.15, 0.00, 0.00),
+    THIEF(new int[]{2, 6, 5, 3}, new int[]{1, 1, 1, 1}, 0.00, 18, 22, Items.LEATHER, 0.00, 0.00, 0.50, 0.00),
+    JUGGERNAUT(new int[]{4, 8, 7, 3}, new int[]{4, 4, 4, 4}, 0.60, 6, 42, Items.IRON_INGOT, -0.12, 0.00, 0.00, 0.00),
+    SANGUINE(new int[]{2, 5, 4, 3}, new int[]{0, 0, 0, 0}, 0.00, 15, 33, Items.DIAMOND, 0.00, 0.00, 0.00, 0.20);
 
     private final int[] armor;
     private final int[] toughness;
@@ -37,9 +38,11 @@ public enum FrontierArmorTier {
     private final double movementSpeed;
     private final double reload;
     private final double itemUse;
+    private final double healing;
 
     FrontierArmorTier(int[] armor, int[] toughness, double knockbackResistance, int enchantability,
-                      int durabilityFactor, Item repairItem, double movementSpeed, double reload, double itemUse) {
+                      int durabilityFactor, Item repairItem, double movementSpeed, double reload, double itemUse,
+                      double healing) {
         this.armor = armor;
         this.toughness = toughness;
         this.knockbackResistance = knockbackResistance;
@@ -49,6 +52,7 @@ public enum FrontierArmorTier {
         this.movementSpeed = movementSpeed;
         this.reload = reload;
         this.itemUse = itemUse;
+        this.healing = healing;
     }
 
     public int enchantability() {
@@ -84,6 +88,8 @@ public enum FrontierArmorTier {
             b.add(FrontierAttributes.reloadSpeed(), mod("reload." + itemName, this.reload / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
         if (this.itemUse != 0)
             b.add(FrontierAttributes.itemUseMovement(), mod("item_use." + itemName, this.itemUse / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
+        if (this.healing != 0)
+            b.add(FrontierAttributes.healingReceived(), mod("healing." + itemName, this.healing / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
 
         return b.build();
     }

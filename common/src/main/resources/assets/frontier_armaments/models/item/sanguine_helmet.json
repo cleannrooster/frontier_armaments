@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "frontier_armaments:item/minibosses/sanguine_fire_head"
+  }
+}

@@ -88,13 +88,15 @@ public final class FrontierItems {
         armorSet("peasant", FrontierArmorSet.PEASANT, FrontierArmorTier.PEASANT);
         armorSet("juggernaut", FrontierArmorSet.JUGGERNAUT, FrontierArmorTier.JUGGERNAUT);
         armorSet("thief", FrontierArmorSet.THIEF, FrontierArmorTier.THIEF);
+    armorSet("sanguine", FrontierArmorSet.SANGUINE, FrontierArmorTier.SANGUINE);
+
+/*    armorSet("sanguine_fire", FrontierArmorSet.SANGUINE_FIRE, FrontierArmorTier.SANGUINE);
+        armorSet("sanguine_frost", FrontierArmorSet.SANGUINE_FROST, FrontierArmorTier.SANGUINE);
+        armorSet("sanguine_arcane", FrontierArmorSet.SANGUINE_ARCANE, FrontierArmorTier.SANGUINE);*/
      /*   armorSet("abberrath", FrontierArmorSet.ABBERRATH, ArmorMaterials.DIAMOND);
         armorSet("despot", FrontierArmorSet.DESPOT, ArmorMaterials.NETHERITE);
         armorSet("foxshade", FrontierArmorSet.FOXSHADE, ArmorMaterials.DIAMOND);
-        armorSet("kintsugi", FrontierArmorSet.KINTSUGI, ArmorMaterials.DIAMOND);
-        armorSet("sanguine_fire", FrontierArmorSet.SANGUINE_FIRE, ArmorMaterials.NETHERITE);
-        armorSet("sanguine_frost", FrontierArmorSet.SANGUINE_FROST, ArmorMaterials.NETHERITE);
-        armorSet("sanguine_arcane", FrontierArmorSet.SANGUINE_ARCANE, ArmorMaterials.NETHERITE);*/
+        armorSet("kintsugi", FrontierArmorSet.KINTSUGI, ArmorMaterials.DIAMOND);*/
     }
 
     // ---------------------------------------------------------------- Creative tab

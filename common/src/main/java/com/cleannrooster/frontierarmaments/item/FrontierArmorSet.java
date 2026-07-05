@@ -38,6 +38,8 @@ public enum FrontierArmorSet {
     DESPOT("minibosses/kaomsheart", "armor/minibosses/kaomsheart.png"),
     FOXSHADE("minibosses/foxshade", "armor/minibosses/foxshade.png"),
     KINTSUGI("minibosses/kintsugi", "armor/minibosses/kintsugi.png"),
+    SANGUINE("minibosses/sanguine", "armor/minibosses/sanguine.png"),
+
     SANGUINE_FIRE("minibosses/sanguine", "armor/minibosses/sanguine_red.png"),
     SANGUINE_FROST("minibosses/sanguine", "armor/minibosses/sanguine_blue.png"),
     SANGUINE_ARCANE("minibosses/sanguine", "armor/minibosses/sanguine_purple.png");
