@@ -1,0 +1,6 @@
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "frontier_armaments:item/forgemace"
+  }
+}

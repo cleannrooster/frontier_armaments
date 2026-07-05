@@ -1,0 +1,169 @@
+package com.cleannrooster.frontierarmaments.item;
+
+import com.cleannrooster.frontierarmaments.FrontierArmaments;
+import com.cleannrooster.frontierarmaments.client.model.ForgemaceModel;
+import com.cleannrooster.frontierarmaments.client.model.FrontierItemGeoModel;
+import com.cleannrooster.frontierarmaments.client.model.MortarModel;
+import com.cleannrooster.frontierarmaments.client.model.PistolModel;
+import com.cleannrooster.frontierarmaments.client.model.RifleModel;
+import com.cleannrooster.frontierarmaments.client.model.TrapModel;
+import com.cleannrooster.frontierarmaments.client.model.WhisperingIceModel;
+import dev.architectury.registry.CreativeTabRegistry;
+import dev.architectury.registry.registries.DeferredRegister;
+import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
+
+/// Registration for all Frontier Armaments items, armor, and the creative tab.
+///
+/// In GeckoLib 5 there is no separate renderer registration — an item that implements `GeoItem`
+/// advertises its renderer through `createGeoRenderer` (see [FrontierGeoItem] / [FrontierGeoArmorItem]),
+/// so registering the item here IS registering its renderer. Weapon items additionally need an
+/// `assets/frontier_armaments/items/<id>.json` model that uses the `geckolib:geckolib` special type
+/// for the renderer to be invoked (generated resources).
+///
+/// NOTE: item tiers and armor materials here are render-ready placeholders (e.g. armor uses vanilla
+/// `ArmorMaterials`). Swap in the real materials/stats when porting the gameplay logic.
+public final class FrontierItems {
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(FrontierArmaments.MOD_ID, Registries.ITEM);
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(FrontierArmaments.MOD_ID, Registries.CREATIVE_MODE_TAB);
+
+    /// Everything registered, in order, for the creative tab.
+    private static final List<RegistrySupplier<? extends Item>> TAB_ENTRIES = new ArrayList<>();
+
+    // ---------------------------------------------------------------- Weapons / tools (GeoItem)
+    // The model resolves the per-tier texture from the item's registry id, so the tier is encoded
+    // in the id (e.g. "netherite_pistol" -> netherite texture).
+    public static final RegistrySupplier<FrontierGeoItem> FORGEMACE = item("forgemace", ForgemaceModel::new);
+    public static final RegistrySupplier<FrontierGeoItem> IRON_FORGEMACE = item("iron_forgemace", ForgemaceModel::new);
+    public static final RegistrySupplier<FrontierGeoItem> DIAMOND_FORGEMACE = item("diamond_forgemace", ForgemaceModel::new);
+    public static final RegistrySupplier<FrontierGeoItem> NETHERITE_FORGEMACE = item("netherite_forgemace", ForgemaceModel::new);
+    public static final RegistrySupplier<FrontierGeoItem> RUBY_FORGEMACE = item("ruby_forgemace", ForgemaceModel::new);
+
+    public static final RegistrySupplier<Pistol> PISTOL = itemPistol("pistol", 0);
+    public static final RegistrySupplier<Pistol> DIAMOND_PISTOL = itemPistol("diamond_pistol", 1);
+    public static final RegistrySupplier<Pistol> NETHERITE_PISTOL = itemPistol("netherite_pistol", 2);
+  //  public static final RegistrySupplier<FrontierGeoItem> RUBY_PISTOL = item("ruby_pistol", PistolModel::new);
+
+    public static final RegistrySupplier<Firecannon> RIFLE = itemFirecannon("rifle", 0);
+    public static final RegistrySupplier<Firecannon> NETHERITE_RIFLE = itemFirecannon("netherite_firecannon", 1);
+    //public static final RegistrySupplier<FrontierGeoItem> RUBY_RIFLE = item("ruby_rifle", RifleModel::new);
+
+    // The firecannon: blaze rod / blaze powder crossbow-firearm (renders like the rifle).
+   // public static final RegistrySupplier<Firecannon> FIRECANNON = itemFirecannon("firecannon");
+
+/*
+    public static final RegistrySupplier<FrontierGeoItem> MORTAR = item("mortar", MortarModel::new);
+    public static final RegistrySupplier<FrontierGeoItem> TRAP = item("trap", TrapModel::new);
+*/
+  /*  public static final RegistrySupplier<FrontierGeoItem> WHISPERING_ICE = item("whispering_ice", WhisperingIceModel::new);
+*/
+    // ---------------------------------------------------------------- Armor sets (GeoArmorItem)
+    // All four pieces of a set share the same FrontierArmorSet; the renderer draws only the slot's
+    // bones. Materials are placeholders. Registered in a static block to keep this compact.
+    static {
+    armorSet("battlemage", FrontierArmorSet.BATTLEMAGE, ArmorMaterials.DIAMOND);
+    armorSet("netherite_battlemage", FrontierArmorSet.BATTLEMAGE_NETHERITE, ArmorMaterials.NETHERITE);
+    //armorSet("elite_battlemage", FrontierArmorSet.TEMPLAR, ArmorMaterials.IRON);
+
+    armorSet("templar", FrontierArmorSet.TEMPLAR, ArmorMaterials.DIAMOND);
+        armorSet("netherite_templar", FrontierArmorSet.TEMPLAR_NETHERITE, ArmorMaterials.NETHERITE);
+        armorSet("primalist", FrontierArmorSet.PRIMALIST, ArmorMaterials.DIAMOND);
+        armorSet("netherite_primalist", FrontierArmorSet.PRIMALIST_NETHERITE, ArmorMaterials.NETHERITE);
+        armorSet("artillerist", FrontierArmorSet.ARTILLERIST, ArmorMaterials.DIAMOND);
+        armorSet("netherite_artillerist", FrontierArmorSet.ARTILLERIST_NETHERITE, ArmorMaterials.NETHERITE);
+        armorSet("peasant", FrontierArmorSet.PEASANT, ArmorMaterials.IRON);
+        armorSet("juggernaut", FrontierArmorSet.JUGGERNAUT, ArmorMaterials.NETHERITE);
+        armorSet("thief", FrontierArmorSet.THIEF, ArmorMaterials.DIAMOND);
+     /*   armorSet("abberrath", FrontierArmorSet.ABBERRATH, ArmorMaterials.DIAMOND);
+        armorSet("despot", FrontierArmorSet.DESPOT, ArmorMaterials.NETHERITE);
+        armorSet("foxshade", FrontierArmorSet.FOXSHADE, ArmorMaterials.DIAMOND);
+        armorSet("kintsugi", FrontierArmorSet.KINTSUGI, ArmorMaterials.DIAMOND);
+        armorSet("sanguine_fire", FrontierArmorSet.SANGUINE_FIRE, ArmorMaterials.NETHERITE);
+        armorSet("sanguine_frost", FrontierArmorSet.SANGUINE_FROST, ArmorMaterials.NETHERITE);
+        armorSet("sanguine_arcane", FrontierArmorSet.SANGUINE_ARCANE, ArmorMaterials.NETHERITE);*/
+    }
+
+    // ---------------------------------------------------------------- Creative tab
+    // Built with just title + icon; items are added via CreativeTabRegistry.appendStack in init().
+    // We deliberately avoid the vanilla CreativeModeTab.Output#accept API here — resolving its
+    // overloads drags in a class that isn't on the loom-no-remap common compile classpath.
+    public static final RegistrySupplier<CreativeModeTab> TAB = TABS.register("frontier_armaments", () ->
+            CreativeTabRegistry.create(
+                    Component.translatable("itemGroup.frontier_armaments"),
+                    () -> new ItemStack(FORGEMACE.get())));
+
+    private FrontierItems() {
+    }
+
+    /// Called from the common initializer on both loaders.
+    public static void init() {
+        ITEMS.register();
+        TABS.register();
+        CreativeTabRegistry.appendStack(TAB,
+                TAB_ENTRIES.stream().map(entry -> (Supplier<ItemStack>) () -> new ItemStack(entry.get())));
+    }
+
+    // ---------------------------------------------------------------- helpers
+    private static RegistrySupplier<FrontierGeoItem> item(String name, Supplier<FrontierItemGeoModel> model) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
+        RegistrySupplier<FrontierGeoItem> supplier =
+                ITEMS.register(name, () -> new FrontierGeoItem(new Item.Properties().setId(key), model));
+        TAB_ENTRIES.add(supplier);
+
+        return supplier;
+    }
+    private static RegistrySupplier<FrontierFirearmItem> itemFirearm(String name, Supplier<FrontierItemGeoModel> model) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
+        RegistrySupplier<FrontierFirearmItem> supplier =
+                ITEMS.register(name, () -> new FrontierFirearmItem(new Item.Properties().setId(key), model));
+        TAB_ENTRIES.add(supplier);
+
+        return supplier;
+    }
+
+    private static RegistrySupplier<Firecannon> itemFirecannon(String name, int tier) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
+        RegistrySupplier<Firecannon> supplier =
+                ITEMS.register(name, () -> new Firecannon(new Item.Properties().setId(key).stacksTo(1), RifleModel::new, tier));
+        TAB_ENTRIES.add(supplier);
+
+        return supplier;
+    }
+
+    private static RegistrySupplier<Pistol> itemPistol(String name, int tier) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
+        RegistrySupplier<Pistol> supplier =
+                ITEMS.register(name, () -> new Pistol(new Item.Properties().setId(key).stacksTo(1), PistolModel::new, tier));
+        TAB_ENTRIES.add(supplier);
+
+        return supplier;
+    }
+    private static void armorSet(String prefix, FrontierArmorSet set, ArmorMaterial material) {
+        armorPiece(prefix + "_helmet", set, material, ArmorType.HELMET);
+        armorPiece(prefix + "_chestplate", set, material, ArmorType.CHESTPLATE);
+        armorPiece(prefix + "_leggings", set, material, ArmorType.LEGGINGS);
+        armorPiece(prefix + "_boots", set, material, ArmorType.BOOTS);
+    }
+
+    private static void armorPiece(String name, FrontierArmorSet set, ArmorMaterial material, ArmorType type) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
+        RegistrySupplier<FrontierGeoArmorItem> supplier = ITEMS.register(name, () ->
+                new FrontierGeoArmorItem(new Item.Properties().setId(key).humanoidArmor(material, type), set));
+        TAB_ENTRIES.add(supplier);
+    }
+}

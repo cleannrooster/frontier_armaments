@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "frontier_armaments:item/battlemage/ashen_battlemage_head"
+  }
+
+}

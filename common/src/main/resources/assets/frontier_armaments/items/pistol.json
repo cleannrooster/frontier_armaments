@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "frontier_armaments:item/handheld_pistol",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

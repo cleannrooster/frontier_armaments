@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cleannrooster.frontierarmaments.mixin",
+  "mixins": [
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "client.AvatarRendererMixin"
+
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

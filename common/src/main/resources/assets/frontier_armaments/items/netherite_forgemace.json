@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "frontier_armaments:item/forgemace_handheld",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

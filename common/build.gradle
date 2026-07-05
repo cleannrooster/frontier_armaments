@@ -1,0 +1,16 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+dependencies {
+    // loom-no-remap doesn't remap mods, so use plain compileOnly (not modImplementation) here.
+    // Common only compiles against these; the loader subprojects provide them at runtime.
+    compileOnly "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    compileOnly "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+
+    // Architectury API (common variant)
+    compileOnly "dev.architectury:architectury:$rootProject.architectury_api_version"
+
+    // GeckoLib — compile common code against the Fabric variant for API access.
+    compileOnly "com.geckolib:geckolib-fabric-${rootProject.minecraft_version}:${rootProject.geckolib_version}"
+}
