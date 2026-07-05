@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_ingot",
+  "base": "frontier_armaments:battlemage_boots",
+  "result": {
+    "id": "frontier_armaments:netherite_battlemage_boots"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

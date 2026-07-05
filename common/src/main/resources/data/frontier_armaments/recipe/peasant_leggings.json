@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:leather",
+    "R": "minecraft:green_dye"
+  },
+  "pattern": [
+    "III",
+    "R R",
+    "I I"
+  ],
+  "result": {
+    "id": "frontier_armaments:peasant_leggings"
+  },
+  "category": "equipment",
+  "show_notification": true
+}

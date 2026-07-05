@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "minecraft:bone",
+    "G": "minecraft:leather"
+  },
+  "pattern": [
+    "GGG",
+    "A A",
+    "G G"
+  ],
+  "result": {
+    "id": "frontier_armaments:primalist_helmet"
+  }
+}

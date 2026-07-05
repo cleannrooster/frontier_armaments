@@ -51,6 +51,14 @@
   "item.frontier_armaments.thief_chestplate": "Scoundrel Wrappings",
   "item.frontier_armaments.thief_leggings": "Scoundrel Pants",
   "item.frontier_armaments.thief_boots": "Scoundrel Boots",
+  "item.frontier_armaments.battlemage_helmet": "Hedge Mage Hat",
+  "item.frontier_armaments.battlemage_chestplate": "Hedge Mage Top",
+  "item.frontier_armaments.battlemage_leggings": "Hedge Mage Pants",
+  "item.frontier_armaments.battlemage_boots": "Hedge Mage Boots",
+  "item.frontier_armaments.netherite_battlemage_helmet": "Ashen Hedge Mage Hat",
+  "item.frontier_armaments.netherite_battlemage_chestplate": "Ashen Hedge Mage Top",
+  "item.frontier_armaments.netherite_battlemage_leggings": "Ashen Hedge Mage Pants",
+  "item.frontier_armaments.netherite_battlemage_boots": "Ashen Hedge Mage Boots",
   "item.frontier_armaments.abberrath_helmet": "Abberrath Helmet",
   "item.frontier_armaments.abberrath_chestplate": "Abberrath Chestplate",
   "item.frontier_armaments.abberrath_leggings": "Abberrath Leggings",
@@ -80,5 +88,7 @@
   "item.frontier_armaments.sanguine_arcane_leggings": "Sanguine Arcane Leggings",
   "item.frontier_armaments.sanguine_arcane_boots": "Sanguine Arcane Boots",
   "item.frontier_armaments.firecannon": "Firecannon",
-  "item.frontier_armaments.netherite_firecannon": "Netherite Firecannon"
+  "item.frontier_armaments.netherite_firecannon": "Netherite Firecannon",
+  "attribute.name.frontier_armaments.reload_speed": "Reload Speed",
+  "attribute.name.frontier_armaments.item_use_movement": "Item-Use Mobility"
 }

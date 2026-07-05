@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": [
+      "#c:wood_sticks",
+      "minecraft:stick"
+    ],
+    "D": [
+      "minecraft:diamond"
+    ],
+    "F": [
+      "minecraft:flint_and_steel"
+    ],
+    "$": "minecraft:repeater"
+  },
+  "pattern": [
+    "  D",
+    " $ ",
+    "FSS"
+  ],
+  "result": {
+    "id": "frontier_armaments:diamond_pistol"
+  },
+  "category": "equipment",
+  "show_notification": true
+}

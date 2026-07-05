@@ -3,11 +3,12 @@
   "minVersion": "0.8",
   "package": "com.cleannrooster.frontierarmaments.mixin",
   "mixins": [
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "CrossbowItemMixin"
   ],
   "client": [
-    "client.AvatarRendererMixin"
-
+    "client.AvatarRendererMixin",
+    "client.LocalPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WWW",
+    "L L"
+  ],
+  "key": {
+    "W": "minecraft:blue_wool",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "frontier_armaments:thief_helmet"
+  }
+}

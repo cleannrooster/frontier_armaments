@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:chain",
+    "R": "minecraft:leather"
+  },
+  "pattern": [
+    "I I",
+    "RRR",
+    "RRR"
+  ],
+  "result": {
+    "id": "frontier_armaments:peasant_chestplate"
+  },
+  "category": "equipment",
+  "show_notification": true
+}

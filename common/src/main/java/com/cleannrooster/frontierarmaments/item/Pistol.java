@@ -22,7 +22,7 @@ import java.util.function.Supplier;
 /// The Pistol — a [FrontierFirearmItem] that loads and fires **fire charges**, launching a single
 /// [FireChargeShot] (15 base damage, ignores 40% armor). Damage scales ×1.2 per tier, multiplicatively.
 public class Pistol extends FrontierFirearmItem {
-    private static final float SHOT_SPEED = 2.5f;
+    private static final float SHOT_SPEED = 12.5f;
 
     private final int tier;
 

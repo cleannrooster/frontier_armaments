@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_ingot",
+  "base": "frontier_armaments:primalist_chestplate",
+  "result": {
+    "id": "frontier_armaments:netherite_primalist_chestplate"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

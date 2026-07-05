@@ -28,8 +28,8 @@ import java.util.function.Supplier;
 ///   - Blaze rod: one piercing [BlazeRodShot].
 ///   - Blaze powder: eight [FirecannonBolt]s in a 40° cone.
 public class Firecannon extends FrontierFirearmItem {
-    private static final float ROD_SPEED = 6.0f;
-    private static final float BOLT_SPEED = 4.5f;
+    private static final float ROD_SPEED = 16.0f;
+    private static final float BOLT_SPEED = 14.5f;
     private static final int BOLT_COUNT = 8;
     private static final double CONE_DEGREES = 25.0;
 

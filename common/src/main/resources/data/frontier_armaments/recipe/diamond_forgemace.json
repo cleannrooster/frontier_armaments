@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": [
+      "#c:wood_sticks",
+      "minecraft:stick"
+    ],
+    "M": "minecraft:diamond"
+  },
+  "pattern": [
+    "   ",
+    " MM",
+    "MS "
+  ],
+  "result": {
+    "id": "frontier_armaments:diamond_forgemace"
+  }
+}

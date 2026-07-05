@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "R": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "RRR",
+    "RIR",
+    "III"
+  ],
+  "result": {
+    "id": "frontier_armaments:peasant_helmet"
+  },
+  "category": "equipment",
+  "show_notification": true
+}

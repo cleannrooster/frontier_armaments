@@ -18,7 +18,8 @@
     ]
   },
   "mixins": [
-    "frontier_armaments.mixins.json"
+    "frontier_armaments.mixins.json",
+    "frontier_armaments.fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",

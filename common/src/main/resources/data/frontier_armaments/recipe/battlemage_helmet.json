@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": "minecraft:leather",
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:black_wool"
+  },
+  "pattern": [
+    " B ",
+    "LIL",
+    "   "
+  ],
+  "result": {
+    "id": "frontier_armaments:battlemage_helmet"
+  }
+}

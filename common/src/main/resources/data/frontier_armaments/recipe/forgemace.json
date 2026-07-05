@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": [
+      "#c:wood_sticks",
+      "minecraft:stick"
+    ],
+    "M": "minecraft:gold_ingot",
+    "N": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "   ",
+    "NMM",
+    " S "
+  ],
+  "result": {
+    "id": "frontier_armaments:forgemace"
+  }
+}

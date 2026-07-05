@@ -1,0 +1,25 @@
+package com.cleannrooster.frontierarmaments.fabric.mixin;
+
+import com.cleannrooster.frontierarmaments.FrontierAttributes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/// Fabric-only: adds the custom firearm/movement attributes to every living entity.
+///
+/// NeoForge uses EntityAttributeModificationEvent instead (its default-attribute suppliers are built
+/// before mod registration). The isPresent guard keeps this crash-safe regardless of build timing.
+@Mixin(LivingEntity.class)
+public class LivingEntityAttributesMixin {
+    @Inject(method = "createLivingAttributes", at = @At("RETURN"))
+    private static void frontierArmaments$addAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        if (FrontierAttributes.RELOAD_SPEED.isPresent() && FrontierAttributes.ITEM_USE_MOVEMENT.isPresent()) {
+            cir.getReturnValue()
+                    .add(FrontierAttributes.RELOAD_SPEED)
+                    .add(FrontierAttributes.ITEM_USE_MOVEMENT);
+        }
+    }
+}

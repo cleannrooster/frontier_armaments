@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:turtle_scute",
+    "R": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "I I",
+    "R R",
+    "   "
+  ],
+  "result": {
+    "id": "frontier_armaments:artillerist_boots"
+  },
+  "category": "equipment",
+  "show_notification": true
+}

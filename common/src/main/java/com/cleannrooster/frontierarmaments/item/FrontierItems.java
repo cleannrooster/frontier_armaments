@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 
@@ -76,19 +76,18 @@ public final class FrontierItems {
     // All four pieces of a set share the same FrontierArmorSet; the renderer draws only the slot's
     // bones. Materials are placeholders. Registered in a static block to keep this compact.
     static {
-    armorSet("battlemage", FrontierArmorSet.BATTLEMAGE, ArmorMaterials.DIAMOND);
-    armorSet("netherite_battlemage", FrontierArmorSet.BATTLEMAGE_NETHERITE, ArmorMaterials.NETHERITE);
-    //armorSet("elite_battlemage", FrontierArmorSet.TEMPLAR, ArmorMaterials.IRON);
+    armorSet("battlemage", FrontierArmorSet.BATTLEMAGE, FrontierArmorTier.BATTLEMAGE);
+    armorSet("netherite_battlemage", FrontierArmorSet.BATTLEMAGE_NETHERITE, FrontierArmorTier.BATTLEMAGE_NETHERITE);
 
-    armorSet("templar", FrontierArmorSet.TEMPLAR, ArmorMaterials.DIAMOND);
-        armorSet("netherite_templar", FrontierArmorSet.TEMPLAR_NETHERITE, ArmorMaterials.NETHERITE);
-        armorSet("primalist", FrontierArmorSet.PRIMALIST, ArmorMaterials.DIAMOND);
-        armorSet("netherite_primalist", FrontierArmorSet.PRIMALIST_NETHERITE, ArmorMaterials.NETHERITE);
-        armorSet("artillerist", FrontierArmorSet.ARTILLERIST, ArmorMaterials.DIAMOND);
-        armorSet("netherite_artillerist", FrontierArmorSet.ARTILLERIST_NETHERITE, ArmorMaterials.NETHERITE);
-        armorSet("peasant", FrontierArmorSet.PEASANT, ArmorMaterials.IRON);
-        armorSet("juggernaut", FrontierArmorSet.JUGGERNAUT, ArmorMaterials.NETHERITE);
-        armorSet("thief", FrontierArmorSet.THIEF, ArmorMaterials.DIAMOND);
+    armorSet("templar", FrontierArmorSet.TEMPLAR, FrontierArmorTier.TEMPLAR);
+        armorSet("netherite_templar", FrontierArmorSet.TEMPLAR_NETHERITE, FrontierArmorTier.TEMPLAR_NETHERITE);
+        armorSet("primalist", FrontierArmorSet.PRIMALIST, FrontierArmorTier.PRIMALIST);
+        armorSet("netherite_primalist", FrontierArmorSet.PRIMALIST_NETHERITE, FrontierArmorTier.PRIMALIST_NETHERITE);
+        armorSet("artillerist", FrontierArmorSet.ARTILLERIST, FrontierArmorTier.ARTILLERIST);
+        armorSet("netherite_artillerist", FrontierArmorSet.ARTILLERIST_NETHERITE, FrontierArmorTier.ARTILLERIST_NETHERITE);
+        armorSet("peasant", FrontierArmorSet.PEASANT, FrontierArmorTier.PEASANT);
+        armorSet("juggernaut", FrontierArmorSet.JUGGERNAUT, FrontierArmorTier.JUGGERNAUT);
+        armorSet("thief", FrontierArmorSet.THIEF, FrontierArmorTier.THIEF);
      /*   armorSet("abberrath", FrontierArmorSet.ABBERRATH, ArmorMaterials.DIAMOND);
         armorSet("despot", FrontierArmorSet.DESPOT, ArmorMaterials.NETHERITE);
         armorSet("foxshade", FrontierArmorSet.FOXSHADE, ArmorMaterials.DIAMOND);
@@ -153,17 +152,28 @@ public final class FrontierItems {
 
         return supplier;
     }
-    private static void armorSet(String prefix, FrontierArmorSet set, ArmorMaterial material) {
-        armorPiece(prefix + "_helmet", set, material, ArmorType.HELMET);
-        armorPiece(prefix + "_chestplate", set, material, ArmorType.CHESTPLATE);
-        armorPiece(prefix + "_leggings", set, material, ArmorType.LEGGINGS);
-        armorPiece(prefix + "_boots", set, material, ArmorType.BOOTS);
+    private static void armorSet(String prefix, FrontierArmorSet set, FrontierArmorTier tier) {
+        armorPiece(prefix + "_helmet", set, tier, ArmorType.HELMET);
+        armorPiece(prefix + "_chestplate", set, tier, ArmorType.CHESTPLATE);
+        armorPiece(prefix + "_leggings", set, tier, ArmorType.LEGGINGS);
+        armorPiece(prefix + "_boots", set, tier, ArmorType.BOOTS);
     }
 
-    private static void armorPiece(String name, FrontierArmorSet set, ArmorMaterial material, ArmorType type) {
+    private static void armorPiece(String name, FrontierArmorSet set, FrontierArmorTier tier, ArmorType type) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, name));
-        RegistrySupplier<FrontierGeoArmorItem> supplier = ITEMS.register(name, () ->
-                new FrontierGeoArmorItem(new Item.Properties().setId(key).humanoidArmor(material, type), set));
+        EquipmentSlot slot = type.getSlot();
+        RegistrySupplier<FrontierGeoArmorItem> supplier = ITEMS.register(name, () -> {
+            // humanoidArmor gives the Equippable + asset (so GeckoLib still renders); we override the
+            // durability/enchantability/repair and replace the attribute modifiers with the tier's.
+            Item.Properties properties = new Item.Properties()
+                    .setId(key)
+                    .humanoidArmor(ArmorMaterials.IRON, type)
+                    .durability(type.getDurability(tier.durabilityFactor()))
+                    .enchantable(tier.enchantability())
+                    .repairable(tier.repairItem())
+                    .attributes(tier.buildModifiers(name, slot));
+            return new FrontierGeoArmorItem(properties, set);
+        });
         TAB_ENTRIES.add(supplier);
     }
 }

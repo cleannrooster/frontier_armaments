@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": [
+      "minecraft:gold_ingot"
+    ],
+    "D": [
+      "minecraft:diamond"
+    ],
+    "$": "minecraft:repeater"
+  },
+  "pattern": [
+    "  I",
+    " D ",
+    "I$I"
+  ],
+  "result": {
+    "id": "frontier_armaments:rifle"
+  },
+  "category": "equipment",
+  "show_notification": true
+}
