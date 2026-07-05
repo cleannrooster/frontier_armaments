@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class CrossbowItemMixin {
     @Inject(method = "getChargeDuration", at = @At("RETURN"), cancellable = true)
     private static void frontierArmaments$reloadSpeed(ItemStack stack, LivingEntity entity, CallbackInfoReturnable<Integer> cir) {
-        if (stack.getItem() instanceof FrontierFirearmItem && entity.getAttribute(FrontierAttributes.RELOAD_SPEED) != null) {
-            double reduction = entity.getAttributeValue(FrontierAttributes.RELOAD_SPEED);
+        if (stack.getItem() instanceof FrontierFirearmItem && entity.getAttribute(FrontierAttributes.reloadSpeed()) != null) {
+            double reduction = entity.getAttributeValue(FrontierAttributes.reloadSpeed());
             if (reduction > 0.0) {
                 cir.setReturnValue(Math.max(1, (int) Math.round(cir.getReturnValue() * (1.0 - reduction))));
             }

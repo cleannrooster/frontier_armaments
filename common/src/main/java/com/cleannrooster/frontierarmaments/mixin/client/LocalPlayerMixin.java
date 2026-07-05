@@ -17,8 +17,8 @@ public abstract class LocalPlayerMixin {
     private void frontierArmaments$reduceItemUsePenalty(CallbackInfoReturnable<Float> cir) {
         LocalPlayer self = (LocalPlayer) (Object) this;
 
-        if (self.getAttribute(FrontierAttributes.ITEM_USE_MOVEMENT) != null) {
-            double removed = self.getAttributeValue(FrontierAttributes.ITEM_USE_MOVEMENT);
+        if (self.getAttribute(FrontierAttributes.itemUseMovement()) != null) {
+            double removed = self.getAttributeValue(FrontierAttributes.itemUseMovement());
             if (removed > 0.0) {
                 float base = cir.getReturnValue();
                 cir.setReturnValue((float) (base + removed * (1.0 - base)));

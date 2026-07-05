@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": [
-      "#c:wood_sticks",
-      "minecraft:stick"
-    ],
+    "S": "minecraft:stick",
     "M": "minecraft:gold_ingot",
     "N": "minecraft:gold_nugget"
   },

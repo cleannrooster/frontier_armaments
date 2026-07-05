@@ -1,6 +1,7 @@
 package com.cleannrooster.frontierarmaments.fabric.mixin;
 
 import com.cleannrooster.frontierarmaments.FrontierAttributes;
+import com.cleannrooster.frontierarmaments.fabric.FrontierFabricAttributes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -18,7 +19,7 @@ import static com.cleannrooster.frontierarmaments.FrontierArmaments.MOD_ID;
 public class EntityAttributesMixin {
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void registerAttributes(CallbackInfo ci) {
-        FrontierAttributes.RELOAD_SPEED = Registry.registerForHolder(
+        FrontierFabricAttributes.RELOAD_SPEED = Registry.registerForHolder(
                 BuiltInRegistries.ATTRIBUTE,
                 Identifier.fromNamespaceAndPath(MOD_ID, "reload_speed"),
                 new RangedAttribute(
@@ -28,7 +29,7 @@ public class EntityAttributesMixin {
                         1024.0
                 ).setSyncable(true)
         );
-        FrontierAttributes.ITEM_USE_MOVEMENT = Registry.registerForHolder(
+        FrontierFabricAttributes.ITEM_USE_MOVEMENT = Registry.registerForHolder(
                 BuiltInRegistries.ATTRIBUTE,
                 Identifier.fromNamespaceAndPath(MOD_ID, "item_use_movement"),
                 new RangedAttribute(

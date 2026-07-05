@@ -81,9 +81,9 @@ public enum FrontierArmorTier {
         if (this.movementSpeed != 0)
             b.add(Attributes.MOVEMENT_SPEED, mod("move." + itemName, this.movementSpeed / 4.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), group);
         if (this.reload != 0)
-            b.add(FrontierAttributes.RELOAD_SPEED, mod("reload." + itemName, this.reload / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
+            b.add(FrontierAttributes.reloadSpeed(), mod("reload." + itemName, this.reload / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
         if (this.itemUse != 0)
-            b.add(FrontierAttributes.ITEM_USE_MOVEMENT, mod("item_use." + itemName, this.itemUse / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
+            b.add(FrontierAttributes.itemUseMovement(), mod("item_use." + itemName, this.itemUse / 4.0, AttributeModifier.Operation.ADD_VALUE), group);
 
         return b.build();
     }

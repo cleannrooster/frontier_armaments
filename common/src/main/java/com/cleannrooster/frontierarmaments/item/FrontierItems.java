@@ -52,7 +52,7 @@ public final class FrontierItems {
     public static final RegistrySupplier<FrontierGeoItem> IRON_FORGEMACE = item("iron_forgemace", ForgemaceModel::new);
     public static final RegistrySupplier<FrontierGeoItem> DIAMOND_FORGEMACE = item("diamond_forgemace", ForgemaceModel::new);
     public static final RegistrySupplier<FrontierGeoItem> NETHERITE_FORGEMACE = item("netherite_forgemace", ForgemaceModel::new);
-    public static final RegistrySupplier<FrontierGeoItem> RUBY_FORGEMACE = item("ruby_forgemace", ForgemaceModel::new);
+    //public static final RegistrySupplier<FrontierGeoItem> RUBY_FORGEMACE = item("ruby_forgemace", ForgemaceModel::new);
 
     public static final RegistrySupplier<Pistol> PISTOL = itemPistol("pistol", 0);
     public static final RegistrySupplier<Pistol> DIAMOND_PISTOL = itemPistol("diamond_pistol", 1);

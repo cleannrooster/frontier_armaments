@@ -1,6 +1,7 @@
 package com.cleannrooster.frontierarmaments.fabric.mixin;
 
 import com.cleannrooster.frontierarmaments.FrontierAttributes;
+import com.cleannrooster.frontierarmaments.fabric.FrontierFabricAttributes;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +26,7 @@ public class LivingEntityAttributesMixin {
     @Inject(method = "createLivingAttributes", at = @At("RETURN"))
     private static void frontierArmaments$addAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
             cir.getReturnValue()
-                    .add(FrontierAttributes.RELOAD_SPEED,0)
-                    .add(FrontierAttributes.ITEM_USE_MOVEMENT,0);
+                    .add(FrontierFabricAttributes.RELOAD_SPEED,0)
+                    .add(FrontierFabricAttributes.ITEM_USE_MOVEMENT,0);
     }
 }
