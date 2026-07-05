@@ -16,7 +16,7 @@ public enum FrontierArmorSet {
     TEMPLAR_NETHERITE("oathsworn/templar", "armor/oathsworn/netherite_templar.png"),
     // Battlemages — Battlemage
     BATTLEMAGE("battlemage/battlemage", "armor/battlemage/battlemage.png"),
-    BATTLEMAGE_NETHERITE("battlemage/battlemage", "armor/battlemage/battlemage_netherite.png"),
+    BATTLEMAGE_NETHERITE("battlemage/battlemage", "armor/battlemage/netherite_battlemage.png"),
 
     // Soulwarden — Primalist (base and netherite use different models)
     PRIMALIST("soulwarden/primalist", "armor/soulwarden/primalist.png"),
