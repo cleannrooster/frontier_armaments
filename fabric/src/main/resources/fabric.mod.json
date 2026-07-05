@@ -3,11 +3,12 @@
   "id": "${mod_id}",
   "version": "${version}",
   "name": "${mod_name}",
-  "description": "A collection of frontier-related content for Minecraft ${minecraft_version}. Spell Engine integration is added separately as an optional module.",
+  "description": "A collection of frontier-related content",
   "authors": [
     "cleannrooster"
   ],
   "license": "MIT",
+  "icon": "assets/frontier_armaments/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [

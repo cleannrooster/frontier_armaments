@@ -2,6 +2,8 @@ modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "MIT"
 issueTrackerURL = ""
+# Resolved from the jar root; the icon is bundled from :common at this path.
+logoFile = "assets/frontier_armaments/icon.png"
 
 [[mods]]
 modId = "${mod_id}"
@@ -9,7 +11,7 @@ version = "${version}"
 displayName = "${mod_name}"
 authors = "cleannrooster"
 description = '''
-A collection of frontier-related content for Minecraft ${minecraft_version}. Spell Engine integration is added separately as an optional module.
+A collection of frontier-related content.
 '''
 
 [[mixins]]
