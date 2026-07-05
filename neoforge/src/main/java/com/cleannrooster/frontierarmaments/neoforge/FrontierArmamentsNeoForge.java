@@ -14,15 +14,18 @@ import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 @Mod(FrontierArmaments.MOD_ID)
 public final class FrontierArmamentsNeoForge {
     public FrontierArmamentsNeoForge(IEventBus modEventBus) {
-        FrontierArmaments.init();
-        modEventBus.addListener(FrontierArmamentsNeoForge::onAttributeModification);
+        FrontierNeoForgeAttributes.register(modEventBus);
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
+        FrontierArmaments.init();
+
+       // modEventBus.addListener(FrontierArmamentsNeoForge::onAttributeModification);
+
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
             FrontierArmamentsClient.init();
         }
     }
 
-    /// NeoForge adds custom attributes to entities here (fires after registration, so the holders are
+   /* /// NeoForge adds custom attributes to entities here (fires after registration, so the holders are
     /// bound) — Fabric uses a createLivingAttributes mixin instead.
     private static void onAttributeModification(EntityAttributeModificationEvent event) {
         for (EntityType<? extends LivingEntity> type : event.getTypes()) {
@@ -33,5 +36,5 @@ public final class FrontierArmamentsNeoForge {
                 event.add(type, FrontierAttributes.ITEM_USE_MOVEMENT);
             }
         }
-    }
+    }*/
 }

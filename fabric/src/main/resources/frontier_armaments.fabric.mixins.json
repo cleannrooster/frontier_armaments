@@ -3,7 +3,9 @@
   "minVersion": "0.8",
   "package": "com.cleannrooster.frontierarmaments.fabric.mixin",
   "mixins": [
-    "LivingEntityAttributesMixin"
+    "LivingEntityAttributesMixin",
+    "EntityAttributesMixin"
+
   ],
   "injectors": {
     "defaultRequire": 1

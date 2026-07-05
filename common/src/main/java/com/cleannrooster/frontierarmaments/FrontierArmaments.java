@@ -18,7 +18,6 @@ public final class FrontierArmaments {
     }
 
     public static void init() {
-        FrontierAttributes.init();
         com.cleannrooster.frontierarmaments.entity.FrontierEntities.init();
         com.cleannrooster.frontierarmaments.item.FrontierItems.init();
         LOGGER.info("Frontier Armaments common init complete.");
