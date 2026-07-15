@@ -4,7 +4,7 @@ import com.cleannrooster.frontierarmaments.FrontierArmaments;
 import com.cleannrooster.frontierarmaments.fabric.FrontierFabricAttributes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +18,7 @@ public abstract class EntityAttributesMixin {
     private static void frontierArmaments$registerAttributes(CallbackInfo ci) {
         FrontierFabricAttributes.RELOAD_SPEED = Registry.registerForHolder(
                 BuiltInRegistries.ATTRIBUTE,
-                Identifier.fromNamespaceAndPath(
+                ResourceLocation.fromNamespaceAndPath(
                         FrontierArmaments.MOD_ID,
                         "reload_speed"
                 ),
@@ -32,7 +32,7 @@ public abstract class EntityAttributesMixin {
 
         FrontierFabricAttributes.ITEM_USE_MOVEMENT = Registry.registerForHolder(
                 BuiltInRegistries.ATTRIBUTE,
-                Identifier.fromNamespaceAndPath(
+                ResourceLocation.fromNamespaceAndPath(
                         FrontierArmaments.MOD_ID,
                         "item_use_movement"
                 ),
@@ -46,7 +46,7 @@ public abstract class EntityAttributesMixin {
 
         FrontierFabricAttributes.HEALING_RECEIVED = Registry.registerForHolder(
                 BuiltInRegistries.ATTRIBUTE,
-                Identifier.fromNamespaceAndPath(
+                ResourceLocation.fromNamespaceAndPath(
                         FrontierArmaments.MOD_ID,
                         "healing_received"
                 ),

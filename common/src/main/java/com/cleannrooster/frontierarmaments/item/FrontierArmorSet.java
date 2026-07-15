@@ -5,7 +5,7 @@ package com.cleannrooster.frontierarmaments.item;
 /// In GeckoLib 5 the armor render state carries no reference to the worn item, so per-material texture
 /// selection is done by giving each material/variant its own set here (matching how the source mods
 /// registered a separate item + texture per material). All four pieces of a set (helmet/chest/legs/
-/// boots) share the same set — [GeoArmorRenderer][com.geckolib.renderer.GeoArmorRenderer] renders the
+/// boots) share the same set — [GeoArmorRenderer][software.bernie.geckolib.renderer.GeoArmorRenderer] renders the
 /// correct bones per equipment slot.
 ///
 /// `geoKey` is the GeckoLib 5 stripped model key (file `geckolib/models/<geoKey>.geo.json`).

@@ -7,9 +7,15 @@
     "C C"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "G": "minecraft:gold_ingot",
-    "C": "minecraft:chain"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    }
   },
   "result": {
     "id": "frontier_armaments:juggernaut_leggings"

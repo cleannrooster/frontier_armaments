@@ -1,6 +1,7 @@
 plugins {
-    // loom-no-remap: Minecraft 26.x ships unobfuscated, so no mapping/remap step is used.
-    id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
+    // Standard Architectury loom: 1.21.1 is obfuscated, so mods are compiled against remapped
+    // (Mojmaps+Parchment) names and remapped back to intermediary on build.
+    id 'dev.architectury.loom' version '1.17-SNAPSHOT' apply false
     id 'architectury-plugin' version '3.5-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.0.0' apply false
 }
@@ -15,7 +16,7 @@ allprojects {
 }
 
 subprojects {
-    apply plugin: 'dev.architectury.loom-no-remap'
+    apply plugin: 'dev.architectury.loom'
     apply plugin: 'architectury-plugin'
     apply plugin: 'maven-publish'
 
@@ -40,20 +41,25 @@ subprojects {
     }
 
     dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        // Minecraft 26.x ships unobfuscated; loom-no-remap needs no mappings dependency.
+        minecraft "com.mojang:minecraft:$rootProject.minecraft_version"
+        // 1.21.1 is obfuscated: compile against official Mojang names with Parchment parameter names.
+        mappings loom.layered {
+            officialMojangMappings()
+            parchment("org.parchmentmc.data:parchment-${rootProject.minecraft_version}:${rootProject.parchment_version}@zip")
+        }
     }
 
     java {
-        withSourcesJar()
-        // 26.1 requires Java 25.
-        sourceCompatibility = JavaVersion.VERSION_25
-        targetCompatibility = JavaVersion.VERSION_25
+        // withSourcesJar() intentionally omitted: Mercury source-remapping is very memory-heavy on
+        // the first run and isn't needed for development. Re-add if publishing sources jars.
+        // 1.21.1 runs on Java 21.
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     tasks.withType(JavaCompile).configureEach {
         it.options.encoding = 'UTF-8'
-        it.options.release = 25
+        it.options.release = 21
     }
 
     publishing {

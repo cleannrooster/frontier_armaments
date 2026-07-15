@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "G": "minecraft:leather",
-    "S": "minecraft:iron_ingot"
+    "G": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "pattern": [
     "SGS",

@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": "minecraft:stick",
-    "M": "minecraft:diamond"
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "M": {
+      "item": "minecraft:diamond"
+    }
   },
   "pattern": [
     "   ",

@@ -2,12 +2,13 @@ package com.cleannrooster.frontierarmaments.item;
 
 import com.cleannrooster.frontierarmaments.client.model.FrontierItemGeoModel;
 import com.cleannrooster.frontierarmaments.client.renderer.FrontierGeoItemRenderer;
-import com.geckolib.animatable.GeoItem;
-import com.geckolib.animatable.client.GeoRenderProvider;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.renderer.GeoItemRenderer;
-import com.geckolib.util.GeckoLibUtil;
+import net.minecraft.world.item.UseAnim;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.renderer.GeoItemRenderer;
+import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,13 +20,19 @@ import java.util.function.Supplier;
 
 public class FrontierFirearmItem extends CrossbowItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final Supplier<FrontierItemGeoModel> modelSupplier;
+    private final Supplier<? extends FrontierItemGeoModel<FrontierFirearmItem>> modelSupplier;
 
-    public FrontierFirearmItem(Properties properties, Supplier<FrontierItemGeoModel> modelSupplier) {
+    public FrontierFirearmItem(Properties properties, Supplier<? extends FrontierItemGeoModel<FrontierFirearmItem>> modelSupplier) {
         super(properties);
         this.modelSupplier = modelSupplier;
 
     }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.BOW;
+    }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         // No controllers yet — the extracted models render statically in their default pose.
@@ -41,12 +48,12 @@ public class FrontierFirearmItem extends CrossbowItem implements GeoItem {
     @Override
     public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
         consumer.accept(new GeoRenderProvider() {
-            private FrontierGeoItemRenderer renderer;
+            private FrontierGeoItemRenderer<FrontierFirearmItem> renderer;
 
             @Override
             public GeoItemRenderer<?> getGeoItemRenderer() {
                 if (this.renderer == null) {
-                    this.renderer = new FrontierGeoItemRenderer(
+                    this.renderer = new FrontierGeoItemRenderer<>(
                             FrontierFirearmItem.this.modelSupplier.get()
                     );
                 }

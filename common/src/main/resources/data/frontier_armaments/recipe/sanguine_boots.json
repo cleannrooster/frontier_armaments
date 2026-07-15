@@ -7,9 +7,15 @@
     "R R"
   ],
   "key": {
-    "G": "minecraft:gold_ingot",
-    "L": "minecraft:leather",
-    "R": "minecraft:red_dye"
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    }
   },
   "result": {
     "id": "frontier_armaments:sanguine_boots",

@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "A": "minecraft:bone",
-    "G": "minecraft:leather"
+    "A": {
+      "item": "minecraft:bone"
+    },
+    "G": {
+      "item": "minecraft:leather"
+    }
   },
   "pattern": [
     "GGG",

@@ -26,7 +26,7 @@ public class Pistol extends FrontierFirearmItem {
 
     private final int tier;
 
-    public Pistol(Properties properties, Supplier<FrontierItemGeoModel> model, int tier) {
+    public Pistol(Properties properties, Supplier<? extends FrontierItemGeoModel<FrontierFirearmItem>> model, int tier) {
         super(properties, model);
         this.tier = tier;
     }

@@ -2,8 +2,7 @@ package com.cleannrooster.frontierarmaments.neoforge;
 
 import com.cleannrooster.frontierarmaments.FrontierArmaments;
 import net.minecraft.core.registries.Registries;
-// 26.2 moved the vanilla entity-type constants out of EntityType into EntityTypes (plural).
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.neoforged.bus.api.IEventBus;
@@ -62,8 +61,8 @@ public final class FrontierNeoForgeAttributes {
     private static void modifyAttributes(
             EntityAttributeModificationEvent event
     ) {
-        event.add(EntityTypes.PLAYER, RELOAD_SPEED);
-        event.add(EntityTypes.PLAYER, ITEM_USE_MOVEMENT);
-        event.add(EntityTypes.PLAYER, HEALING_RECEIVED);
+        event.add(EntityType.PLAYER, RELOAD_SPEED);
+        event.add(EntityType.PLAYER, ITEM_USE_MOVEMENT);
+        event.add(EntityType.PLAYER, HEALING_RECEIVED);
     }
 }

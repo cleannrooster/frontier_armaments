@@ -1,5 +1,8 @@
 {
   "gui_light": "front",
+
+  "credit": "Made with Blockbench",
+  "parent": "builtin/entity",
   "display": {
     "thirdperson_righthand": {
       "rotation": [

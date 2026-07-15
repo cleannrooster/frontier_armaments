@@ -1,10 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": "minecraft:stick",
-    "D": "minecraft:diamond",
-    "F": "minecraft:flint_and_steel",
-    "$": "minecraft:repeater"
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "F": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "$": {
+      "item": "minecraft:repeater"
+    }
   },
   "pattern": [
     "  D",

@@ -1,0 +1,5 @@
+accessWidener	v2	named
+
+# Projectile's (EntityType, Level) constructor is package-private in 1.21.1; AbstractFirecannonShot
+# (a different package) subclasses Projectile directly and must call it.
+accessible	method	net/minecraft/world/entity/projectile/Projectile	<init>	(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V

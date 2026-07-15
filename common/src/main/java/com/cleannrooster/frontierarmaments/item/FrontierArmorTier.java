@@ -2,7 +2,7 @@ package com.cleannrooster.frontierarmaments.item;
 
 import com.cleannrooster.frontierarmaments.FrontierArmaments;
 import com.cleannrooster.frontierarmaments.FrontierAttributes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -100,6 +100,6 @@ public enum FrontierArmorTier {
     }
 
     private static AttributeModifier mod(String path, double amount, AttributeModifier.Operation op) {
-        return new AttributeModifier(Identifier.fromNamespaceAndPath(FrontierArmaments.MOD_ID, path), amount, op);
+        return new AttributeModifier(ResourceLocation.fromNamespaceAndPath(FrontierArmaments.MOD_ID, path), amount, op);
     }
 }

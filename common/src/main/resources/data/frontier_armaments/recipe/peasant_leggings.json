@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "I": "minecraft:leather",
-    "R": "minecraft:green_dye"
+    "I": {
+      "item": "minecraft:leather"
+    },
+    "R": {
+      "item": "minecraft:green_dye"
+    }
   },
   "pattern": [
     "III",

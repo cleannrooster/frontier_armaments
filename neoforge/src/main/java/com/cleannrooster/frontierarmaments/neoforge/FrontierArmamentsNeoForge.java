@@ -20,7 +20,7 @@ public final class FrontierArmamentsNeoForge {
 
        // modEventBus.addListener(FrontierArmamentsNeoForge::onAttributeModification);
 
-        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
             FrontierArmamentsClient.init();
         }
     }

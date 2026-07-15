@@ -6,8 +6,12 @@
     "W W"
   ],
   "key": {
-    "L": "minecraft:leather",
-    "W": "minecraft:blue_wool"
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "minecraft:blue_wool"
+    }
   },
   "result": {
     "id": "frontier_armaments:thief_boots"

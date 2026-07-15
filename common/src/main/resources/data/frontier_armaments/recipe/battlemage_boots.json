@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "L": "minecraft:leather",
-    "B": "minecraft:black_wool"
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "B": {
+      "item": "minecraft:black_wool"
+    }
   },
   "pattern": [
     "B B",

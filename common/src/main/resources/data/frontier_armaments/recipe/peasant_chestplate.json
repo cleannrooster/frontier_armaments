@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "I": "minecraft:chain",
-    "R": "minecraft:leather"
+    "I": {
+      "item": "minecraft:chain"
+    },
+    "R": {
+      "item": "minecraft:leather"
+    }
   },
   "pattern": [
     "I I",

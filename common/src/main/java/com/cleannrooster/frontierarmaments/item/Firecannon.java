@@ -31,11 +31,11 @@ public class Firecannon extends FrontierFirearmItem {
     private static final float ROD_SPEED = 16.0f;
     private static final float BOLT_SPEED = 14.5f;
     private static final int BOLT_COUNT = 8;
-    private static final double CONE_DEGREES = 25.0;
+    private static final double CONE_DEGREES = 12.0;
 
     private final int tier;
 
-    public Firecannon(Properties properties, Supplier<FrontierItemGeoModel> model, int tier) {
+    public Firecannon(Properties properties, Supplier<? extends FrontierItemGeoModel<FrontierFirearmItem>> model, int tier) {
         super(properties, model);
         this.tier = tier;
     }

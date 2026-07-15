@@ -7,9 +7,15 @@
     "WWW"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "L": "minecraft:leather",
-    "W": "minecraft:blue_wool"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "minecraft:blue_wool"
+    }
   },
   "result": {
     "id": "frontier_armaments:thief_chestplate"

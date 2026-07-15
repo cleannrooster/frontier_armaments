@@ -7,11 +7,21 @@
     "PLO"
   ],
   "key": {
-    "G": "minecraft:gold_ingot",
-    "L": "minecraft:leather",
-    "W": "minecraft:red_wool",
-    "P": "minecraft:purple_dye",
-    "O": "minecraft:orange_dye"
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "minecraft:red_wool"
+    },
+    "P": {
+      "item": "minecraft:purple_dye"
+    },
+    "O": {
+      "item": "minecraft:orange_dye"
+    }
   },
   "result": {
     "id": "frontier_armaments:sanguine_chestplate",

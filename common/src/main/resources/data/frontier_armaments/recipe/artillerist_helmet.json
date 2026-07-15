@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "I": "minecraft:turtle_scute",
-    "R": "minecraft:iron_ingot"
+    "I": {
+      "item": "minecraft:turtle_scute"
+    },
+    "R": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "pattern": [
     "RIR",

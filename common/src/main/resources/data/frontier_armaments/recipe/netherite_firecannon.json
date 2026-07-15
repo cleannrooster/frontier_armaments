@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "addition": "minecraft:netherite_ingot",
-  "base": "frontier_armaments:rifle",
-  "result": {
-    "id": "frontier_armaments:netherite_firecannon"
-  },
-  "template": "minecraft:netherite_upgrade_smithing_template"
-}

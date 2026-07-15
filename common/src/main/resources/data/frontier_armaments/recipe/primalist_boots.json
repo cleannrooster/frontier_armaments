@@ -1,8 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "G": "minecraft:leather",
-    "D": "minecraft:iron_ingot"
+    "D": {
+      "item": "minecraft:leather"
+    },
+    "G": {
+      "item": "minecraft:iron_ingot"
+    }
   },
   "pattern": [
     "G G",

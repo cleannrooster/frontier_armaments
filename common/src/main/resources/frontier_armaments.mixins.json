@@ -1,13 +1,14 @@
 {
   "required": true,
   "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_21",
   "package": "com.cleannrooster.frontierarmaments.mixin",
   "mixins": [
     "LivingEntityMixin",
     "CrossbowItemMixin"
   ],
   "client": [
-    "client.AvatarRendererMixin",
+    "client.PlayerRendererMixin",
     "client.LocalPlayerMixin"
   ],
   "injectors": {
